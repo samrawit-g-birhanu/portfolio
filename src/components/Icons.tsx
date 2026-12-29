@@ -5,7 +5,6 @@ import {
 	BookOpen,
 	Settings,
 	Mail,
-	PenIcon,
 	Newspaper,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";

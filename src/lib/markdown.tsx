@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 const inlinePatterns =
-	/(\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_|`[^`\n]+`|\[[^\]\n]+\]\([^\)\n]+\))/g;
+	/(\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_|`[^`\n]+`|\[[^\]\n]+\]\([^)\n]+\))/g;
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
 	const parts = text.split(inlinePatterns).filter(Boolean);

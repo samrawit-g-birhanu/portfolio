@@ -4,7 +4,6 @@ import {
 	ArrowUpRight,
 	ChevronLeft,
 	ChevronRight,
-	Clock3,
 	BookOpen,
 } from "lucide-react";
 
