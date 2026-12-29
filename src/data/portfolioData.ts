@@ -5,6 +5,9 @@ export interface SocialLink {
   hoverColor: string;
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export interface Email {
   label: string;
   address: string;
@@ -92,8 +95,8 @@ export const portfolioData = {
   title: 'Software Engineer',
   tagline: 'Software engineer and founder building web, mobile, and AI-powered digital solutions.',
   location: 'Addis Ababa, Ethiopia',
-  profileImage: '/assets/samrawit-profile.png',
-  resumeUrl: '/assets/Samrawit_Guangul_Birhanu_resume.pdf',
+  profileImage: assetUrl('assets/samrawit-profile.png'),
+  resumeUrl: assetUrl('assets/Samrawit_Guangul_Birhanu_resume.pdf'),
 
   heroTitle: 'Software',
   heroSubtitle: 'Engineer',
@@ -129,7 +132,7 @@ export const portfolioData = {
       title: 'Scriptify',
       subtitle: 'Amharic Image-to-Text Transcriber',
       description: "Built a platform using Google's Cloud Vision API to transcribe Amharic text from images, with editable output and document export as DOC or PDF.",
-      image: '/assets/samrawit-profile.png',
+      image: assetUrl('assets/samrawit-profile.png'),
       link: '#',
       tags: ['React', 'Express JS', 'Google Cloud Vision'],
     },
@@ -137,7 +140,7 @@ export const portfolioData = {
       title: 'Weapon Detection',
       subtitle: 'Convolutional Neural Network',
       description: 'Developed and trained a deep learning model based on convolutional neural networks for weapon detection from images.',
-      image: '/assets/samrawit-profile.png',
+      image: assetUrl('assets/samrawit-profile.png'),
       link: '#',
       tags: ['Python', 'CNN', 'Deep Learning'],
     },
@@ -145,7 +148,7 @@ export const portfolioData = {
       title: 'Real Estate Mobile Application',
       subtitle: 'MEBA Marketing Solutions',
       description: 'Developed an end-to-end real estate application with a consistent, brand-aligned interface, delivered for board approval and downloaded by over 100 users.',
-      image: '/assets/samrawit-profile.png',
+      image: assetUrl('assets/samrawit-profile.png'),
       link: '#',
       tags: ['React Native', 'Node.js', 'PostgreSQL'],
     },
