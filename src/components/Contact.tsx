@@ -23,21 +23,21 @@ export default function Contact() {
 
   return (
     <section id="section-6" className="pt-16 sm:pt-28 pb-24 sm:pb-40 ml-0 sm:ml-4 lg:ml-8">
-      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-black uppercase leading-none">
+      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-none">
         Let's Work
       </h2>
-      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-black uppercase text-gray-700 mb-8 sm:mb-14 leading-none">
+      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold text-[#718163] mb-8 sm:mb-14 leading-none">
         Together
       </h2>
 
       <div className="max-w-2xl">
         <form
           onSubmit={handleSubmit}
-          className="bg-portfolio-secondary rounded-xl sm:rounded-2xl p-4 sm:p-8 space-y-4 sm:space-y-6"
+          className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-8 space-y-4 sm:space-y-6"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             <div className="space-y-1.5">
-              <label className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-semibold">
+              <label className="text-[10px] sm:text-xs text-[#4F584C] uppercase tracking-widest font-semibold">
                 Name
               </label>
               <input
@@ -46,11 +46,11 @@ export default function Contact() {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full bg-portfolio-input border border-portfolio-border focus:border-orange-500 rounded-lg h-11 sm:h-10 px-3 text-sm text-white placeholder-gray-500 outline-none transition-colors"
+                className="w-full bg-[#FBFCF9] border border-[#E2E7DC] focus:border-[#5F6F52] rounded-lg h-11 sm:h-10 px-3 text-sm text-[#30372F] placeholder-gray-500 outline-none transition-colors"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-semibold">
+              <label className="text-[10px] sm:text-xs text-[#4F584C] uppercase tracking-widest font-semibold">
                 Email
               </label>
               <input
@@ -59,20 +59,20 @@ export default function Contact() {
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full bg-portfolio-input border border-portfolio-border focus:border-orange-500 rounded-lg h-11 sm:h-10 px-3 text-sm text-white placeholder-gray-500 outline-none transition-colors"
+                className="w-full bg-[#FBFCF9] border border-[#E2E7DC] focus:border-[#5F6F52] rounded-lg h-11 sm:h-10 px-3 text-sm text-[#30372F] placeholder-gray-500 outline-none transition-colors"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-semibold">
+            <label className="text-[10px] sm:text-xs text-[#4F584C] uppercase tracking-widest font-semibold">
               Subject
             </label>
             <div className="relative">
               <select
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                className="w-full bg-portfolio-input border border-portfolio-border focus:border-orange-500 rounded-lg h-11 sm:h-10 px-3 pr-10 text-sm text-white outline-none transition-colors cursor-pointer appearance-none"
+                className="w-full bg-[#FBFCF9] border border-[#E2E7DC] focus:border-[#5F6F52] rounded-lg h-11 sm:h-10 px-3 pr-10 text-sm text-[#30372F] outline-none transition-colors cursor-pointer appearance-none"
               >
                 <option value="">Select</option>
                 {portfolioData.contactSubjects.map((subject) => (
@@ -82,7 +82,7 @@ export default function Contact() {
                 ))}
               </select>
               <svg
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4F584C] pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -93,7 +93,7 @@ export default function Contact() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-semibold">
+            <label className="text-[10px] sm:text-xs text-[#4F584C] uppercase tracking-widest font-semibold">
               Message
             </label>
             <textarea
@@ -101,7 +101,7 @@ export default function Contact() {
               required
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full bg-portfolio-input border border-portfolio-border focus:border-orange-500 rounded-lg sm:rounded-xl p-3 sm:p-4 min-h-[100px] text-sm text-white placeholder-gray-500 outline-none transition-colors resize-y"
+              className="w-full bg-[#FBFCF9] border border-[#E2E7DC] focus:border-[#5F6F52] rounded-lg sm:rounded-xl p-3 sm:p-4 min-h-[100px] text-sm text-[#30372F] placeholder-gray-500 outline-none transition-colors resize-y"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={submitted}
-            className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:bg-orange-500/50 disabled:cursor-not-allowed text-white font-medium py-3 sm:py-2.5 px-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 group text-sm sm:text-base"
+            className="w-full bg-[#5F6F52] hover:bg-[#4E5C43] active:bg-[#3F4B36] disabled:bg-[#5F6F52]/50 disabled:cursor-not-allowed text-white font-medium py-3 sm:py-2.5 px-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 group text-sm sm:text-base"
           >
             <span>{submitted ? 'Message Sent!' : 'Send Message'}</span>
             {submitted ? (

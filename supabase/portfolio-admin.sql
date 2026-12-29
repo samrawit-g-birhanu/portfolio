@@ -33,3 +33,32 @@ for update
 to authenticated
 using (true)
 with check (true);
+
+insert into storage.buckets (id, name, public)
+values ('portfolio-media', 'portfolio-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Public can view portfolio media" on storage.objects;
+create policy "Public can view portfolio media"
+on storage.objects for select
+to anon, authenticated
+using (bucket_id = 'portfolio-media');
+
+drop policy if exists "Authenticated users can upload portfolio media" on storage.objects;
+create policy "Authenticated users can upload portfolio media"
+on storage.objects for insert
+to authenticated
+with check (bucket_id = 'portfolio-media');
+
+drop policy if exists "Authenticated users can update portfolio media" on storage.objects;
+create policy "Authenticated users can update portfolio media"
+on storage.objects for update
+to authenticated
+using (bucket_id = 'portfolio-media')
+with check (bucket_id = 'portfolio-media');
+
+drop policy if exists "Authenticated users can delete portfolio media" on storage.objects;
+create policy "Authenticated users can delete portfolio media"
+on storage.objects for delete
+to authenticated
+using (bucket_id = 'portfolio-media');

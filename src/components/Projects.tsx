@@ -1,63 +1,62 @@
-import { ArrowUpRight } from 'lucide-react';
-import { portfolioData } from '@/data/portfolioData';
+import { ArrowUpRight } from "lucide-react";
+import { portfolioData } from "@/data/portfolioData";
+import { slugify } from "@/lib/slugs";
 
 export default function Projects() {
-  return (
-    <section id="section-1" className="py-16 sm:py-28 ml-0 sm:ml-4 lg:ml-8">
-      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-black uppercase leading-none">
-        Personal
-      </h2>
-      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-black uppercase text-gray-700 mb-8 sm:mb-14 leading-none">
-        Projects
-      </h2>
+	return (
+		<section id="section-1" className="py-8 sm:py-28 ml-0 sm:ml-4 lg:ml-8">
+			<h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-none">
+				Completed
+			</h2>
+			<h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold text-[#718163] mb-8 sm:mb-14 leading-none">
+				Projects
+			</h2>
 
-      <div className="space-y-4 sm:space-y-6 max-w-2xl">
-        {portfolioData.projects.map((project) => (
-          <a
-            key={project.title}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block p-3 sm:p-4 rounded-xl sm:rounded-2xl hover:bg-white/5 active:bg-white/10 transition-colors group"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
-              <div className="w-full sm:w-36 md:w-44 h-40 sm:h-24 md:h-28 rounded-lg sm:rounded-xl overflow-hidden border border-white/10 flex-shrink-0">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold group-hover:text-orange-500 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray-500">{project.subtitle}</p>
-                  </div>
-                  <span className="text-orange-500 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex-shrink-0">
-                    <ArrowUpRight size={24} strokeWidth={2} />
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-400 mt-2 leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="flex gap-1.5 sm:gap-2 mt-2 sm:mt-3 flex-wrap">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 bg-white/5 rounded-full text-gray-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
+			<div className="mt-6 flex flex-col gap-5 max-w-3xl">
+				{portfolioData.projects.map((project) => (
+					<a
+						key={project.title}
+						href={`/projects/${slugify(project.title)}`}
+						className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-[#E2E7DC] bg-white transition hover:border-[#89977B] hover:shadow-lg hover:shadow-[#30372F]/10"
+					>
+						<div className="flex items-center bg-[#E2E7DA] p-4 sm:w-[42%] sm:shrink-0">
+							<img
+								src={project.image}
+								alt={project.title}
+								className="w-full aspect-[4/3] rounded-xl object-cover shadow-md shadow-[#30372F]/10"
+							/>
+						</div>
+
+						<div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+							<div className="flex items-start justify-between gap-3">
+								<h3 className="text-xl font-bold text-[#30372F]">
+									{project.title}
+								</h3>
+								<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBEEE5] text-[#30372F] transition-colors group-hover:bg-[#30372F] group-hover:text-[#F5F6F1]">
+									<ArrowUpRight size={18} aria-hidden="true" />
+								</span>
+							</div>
+							<p className="text-sm font-medium text-[#5F6F52]">
+								{project.subtitle}
+							</p>
+							<p className="mt-3 text-sm leading-relaxed text-[#4F584C]">
+								{project.description}
+							</p>
+
+							<div className="mt-auto flex flex-wrap gap-2 pt-4">
+								{project.tags.map((tag) => (
+									<span
+										key={tag}
+										className="rounded-md bg-[#EBEEE5] px-2 py-1 text-xs text-[#3F473B]"
+									>
+										{tag}
+									</span>
+								))}
+							</div>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+	);
 }

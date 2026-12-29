@@ -23,6 +23,8 @@ export interface Project {
   image: string;
   link: string;
   tags: string[];
+  images?: string[];
+  detail?: string;
 }
 
 export interface ExperienceItem {
@@ -54,6 +56,24 @@ export interface Publication {
   description: string;
   advisor?: string;
   link?: string;
+  detail?: string;
+}
+
+export interface BlogBlock {
+  type: 'text' | 'image';
+  content?: string;
+  url?: string;
+  caption?: string;
+}
+
+export interface BlogPost {
+  title: string;
+  slug: string;
+  excerpt: string;
+  published: boolean;
+  publishedAt: string;
+  coverImage: string;
+  blocks: BlogBlock[];
 }
 
 export interface Skill {
@@ -216,6 +236,8 @@ export const portfolioData = {
       description: 'Examines how AI can strengthen stablecoin risk assessment and compliance auditing.',
     },
   ] as Publication[],
+
+  blogs: [] as BlogPost[],
 
   skills: [
     { name: 'C', category: 'Languages' },
