@@ -10,9 +10,10 @@ import {
 import { portfolioData } from "@/data/portfolioData";
 import { slugify } from "@/lib/slugs";
 import { Markdown } from "@/lib/markdown";
+import { withBase } from "@/lib/paths";
 
 const navigate = (path: string) => {
-	window.history.pushState({}, "", path);
+	window.history.pushState({}, "", withBase(path));
 	window.dispatchEvent(new PopStateEvent("popstate"));
 };
 

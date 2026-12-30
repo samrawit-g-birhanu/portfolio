@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { portfolioData } from "@/data/portfolioData";
 import { NavIcon } from "./Icons";
+import { withBase } from "@/lib/paths";
 
 export default function Navbar() {
 	const [visible, setVisible] = useState(true);
@@ -73,16 +74,16 @@ export default function Navbar() {
 						</span>
 					</a>
 				))}
-				{/* <a
-          href="/blog"
-          aria-label="Blog"
-          className="relative group p-1 sm:p-0 text-[#4F584C] transition-colors hover:text-[#30372F]"
-        >
-          <NavIcon name="blog" size={20} strokeWidth={1.5} />
-          <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-[#30372F] text-[#fff] text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none hidden sm:block">
-            Blog
-          </span>
-        </a> */}
+				<a
+					href={withBase("/blog")}
+					aria-label="Blog"
+					className="relative group p-1 sm:p-0 text-[#4F584C] transition-colors hover:text-[#30372F]"
+				>
+					<NavIcon name="blog" size={20} strokeWidth={1.5} />
+					<span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-[#30372F] text-[#fff] text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none hidden sm:block">
+						Blog
+					</span>
+				</a>
 			</div>
 		</nav>
 	);

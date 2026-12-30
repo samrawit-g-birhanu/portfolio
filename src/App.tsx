@@ -12,11 +12,18 @@ import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { portfolioData } from "@/data/portfolioData";
-import { BlogIndex, BlogPostPage, ProjectDetail, PublicationDetail } from "@/components/DetailPages";
+import {
+	BlogIndex,
+	BlogPostPage,
+	ProjectDetail,
+	PublicationDetail,
+} from "@/components/DetailPages";
+import { getPath } from "@/lib/paths";
 
 function App() {
 	const [ready, setReady] = useState(false);
-	const [path, setPath] = useState(window.location.pathname);
+	// const [path, setPath] = useState(window.location.pathname);
+	const [path, setPath] = useState(getPath()); // line 19
 
 	useEffect(() => {
 		let active = true;
@@ -31,7 +38,8 @@ function App() {
 					Object.assign(portfolioData, data.content);
 					const content = data.content as Record<string, unknown>;
 					if (Array.isArray(content.projects)) {
-						portfolioData.projects = content.projects as typeof portfolioData.projects;
+						portfolioData.projects =
+							content.projects as typeof portfolioData.projects;
 					}
 				}
 				setReady(true);
@@ -42,7 +50,7 @@ function App() {
 	}, []);
 
 	useEffect(() => {
-		const update = () => setPath(window.location.pathname);
+		const update = () => setPath(getPath());
 		window.addEventListener("popstate", update);
 		return () => window.removeEventListener("popstate", update);
 	}, []);
@@ -55,10 +63,21 @@ function App() {
 		);
 	}
 
-	if (path.startsWith("/projects/")) return <ProjectDetail slug={decodeURIComponent(path.split("/").pop() || "")} />;
-	if (path.startsWith("/publications/")) return <PublicationDetail slug={decodeURIComponent(path.split("/").pop() || "")} />;
+	if (path.startsWith("/projects/"))
+		return (
+			<ProjectDetail slug={decodeURIComponent(path.split("/").pop() || "")} />
+		);
+	if (path.startsWith("/publications/"))
+		return (
+			<PublicationDetail
+				slug={decodeURIComponent(path.split("/").pop() || "")}
+			/>
+		);
 	if (path === "/blog") return <BlogIndex />;
-	if (path.startsWith("/blog/")) return <BlogPostPage slug={decodeURIComponent(path.split("/").pop() || "")} />;
+	if (path.startsWith("/blog/"))
+		return (
+			<BlogPostPage slug={decodeURIComponent(path.split("/").pop() || "")} />
+		);
 
 	return (
 		<main className="min-h-screen bg-[#F5F6F1] text-[#30372F]">
