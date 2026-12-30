@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { portfolioData } from "@/data/portfolioData";
+import { portfolioData, resolveAsset } from "@/data/portfolioData";
 import { slugify } from "@/lib/slugs";
 
 export default function Projects() {
@@ -21,7 +21,7 @@ export default function Projects() {
 					>
 						<div className="flex items-center bg-[#E2E7DA] p-4 sm:w-[42%] sm:shrink-0">
 							<img
-								src={project.image}
+								src={resolveAsset(project.image)}
 								alt={project.title}
 								className="w-full aspect-[4/3] rounded-xl object-cover shadow-md shadow-[#30372F]/10"
 							/>

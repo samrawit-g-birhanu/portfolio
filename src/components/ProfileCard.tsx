@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, Copy, Check, ChevronDown } from "lucide-react";
-import { portfolioData } from "@/data/portfolioData";
+import { portfolioData, resolveAsset } from "@/data/portfolioData";
 import { SocialIcon } from "./SocialIcons";
 
 export default function ProfileCard() {
@@ -19,7 +19,7 @@ export default function ProfileCard() {
 				<div className="flex justify-center mb-6">
 					<div className="w-[100%] aspect-[5/4] overflow-hidden">
 						<img
-							src={portfolioData.profileImage}
+							src={resolveAsset(portfolioData.profileImage)}
 							alt={portfolioData.name}
 							className="w-full h-full object-cover object-top"
 						/>
