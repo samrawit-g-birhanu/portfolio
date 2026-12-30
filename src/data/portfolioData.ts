@@ -5,8 +5,11 @@ export interface SocialLink {
   hoverColor: string;
 }
 
+const ASSET_BASE_URL =
+  'https://samrawit-g-birhanu.github.io/portfolio/assets/';
+
 const assetUrl = (path: string) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+  `${ASSET_BASE_URL}${path.replace(/^\/*assets\/+/, '')}`;
 
 export interface Email {
   label: string;
